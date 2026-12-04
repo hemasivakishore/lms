@@ -3,313 +3,1286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign in</title>
+<meta name="theme-color" content="#fbf3e9">
+<title>Sign in — Material 3 Expressive Motion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans+Text:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    /* Material 3 tonal palette — saffron/orange seed
-       Seed: PANTONE 14-1064 TCX "Saffron" (#FEA702) blended toward
-       PANTONE Orange 021 C (#FE5000), then darkened to M3 tone-40
-       so on-primary white text clears WCAG AA (~5:1 contrast). */
+  :root {
+    /* Material 3 Expressive Tonal Palette — Saffron / Burnt Orange Seed */
     --md-primary: #B84F09;
+    --md-primary-hover: #C8580C;
     --md-on-primary: #FFFFFF;
     --md-primary-container: #FFDCB0;
-    --md-on-primary-container: #5A2E00;
-    --md-secondary: #8A5A34;
+    --md-primary-container-high: #FFD094;
+    --md-on-primary-container: #4E2600;
+    --md-secondary-container: #F5E0C8;
+    --md-on-secondary-container: #3D230B;
     --md-surface: #FFFBF7;
+    --md-surface-container-low: #FDF5EE;
     --md-surface-container: #FBEEE2;
     --md-surface-container-high: #F5E4D2;
+    --md-surface-container-highest: #ECDAC6;
     --md-on-surface: #211A14;
     --md-on-surface-variant: #5C4B3B;
     --md-outline: #8A7863;
-    --md-outline-variant: #DCC9AF;
+    --md-outline-variant: #DFCBB2;
     --md-error: #B3261E;
-    --md-elevation-1: 0 1px 2px rgba(0,0,0,0.30), 0 1px 3px 1px rgba(0,0,0,0.15);
-    --md-elevation-3: 0 4px 8px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.30);
-    --shape-full: 100px;
-    --shape-lg: 28px;
-    --shape-md: 12px;
-    --shape-sm: 4px;
+    --md-error-container: #F9DEDC;
+    --md-success: #1E6F43;
+    --md-success-container: #C8F2DA;
+
+    --shape-full: 9999px;
+    --shape-xl: 28px;
+    --shape-lg: 20px;
+    --shape-md: 14px;
+    --shape-sm: 6px;
+
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
   }
 
-  *{box-sizing:border-box;}
+  * { box-sizing: border-box; }
 
-  body{
-    margin:0;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:linear-gradient(180deg, var(--md-surface-container) 0%, var(--md-surface) 45%);
-    font-family:'Roboto','Google Sans Text',sans-serif;
-    color:var(--md-on-surface);
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse 75% 55% at 50% -5%, rgba(255, 180, 90, 0.34), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 85% 90%, rgba(184, 79, 9, 0.08), transparent 70%),
+      var(--md-surface-container-low);
+    font-family: 'Roboto', 'Google Sans Text', -apple-system, sans-serif;
+    color: var(--md-on-surface);
+    padding: 16px;
+    overflow-x: hidden;
   }
 
-  .login-card{
-    width:100%;
-    max-width:400px;
-    background:var(--md-surface);
-    border-radius:var(--shape-lg);
-    box-shadow:var(--md-elevation-3);
-    padding:40px 32px 32px;
-    margin:16px;
+  /* Ambient Expressive Blob Backdrop inside Viewport */
+  .ambient-shape {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 42% 58% 65% 35% / 40% 45% 55% 60%;
+    background: radial-gradient(circle at 30% 30%, rgba(254, 167, 2, 0.16), rgba(184, 79, 9, 0.04));
+    filter: blur(24px);
+    pointer-events: none;
+    z-index: 0;
+    animation: blobDrift 16s ease-in-out infinite alternate;
   }
 
-  .avatar-wrap{
-    display:flex;
-    justify-content:center;
-    margin-bottom:20px;
+  .ambient-shape.one { top: -80px; left: -60px; }
+  .ambient-shape.two {
+    bottom: -90px;
+    right: -70px;
+    width: 360px;
+    height: 360px;
+    animation-delay: -7s;
+    animation-direction: alternate-reverse;
   }
 
-  .avatar{
-    width:80px;
-    height:80px;
-    border-radius:50%;
-    background:var(--md-primary-container);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow: inset 0 0 0 1px rgba(33,0,93,0.06);
+  @keyframes blobDrift {
+    0% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+      border-radius: 42% 58% 65% 35% / 40% 45% 55% 60%;
+    }
+    50% {
+      transform: translate(24px, 18px) rotate(12deg) scale(1.06);
+      border-radius: 58% 42% 38% 62% / 55% 35% 65% 45%;
+    }
+    100% {
+      transform: translate(-14px, 28px) rotate(-8deg) scale(0.97);
+      border-radius: 48% 52% 60% 40% / 44% 60% 40% 56%;
+    }
   }
 
-  .avatar svg{
-    width:44px;
-    height:44px;
-    fill:var(--md-on-primary-container);
+  /* Card Entrance */
+  .login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 404px;
+    background: var(--md-surface);
+    border: 1px solid rgba(184, 79, 9, 0.08);
+    border-radius: var(--shape-xl);
+    box-shadow:
+      0 20px 40px -15px rgba(58, 28, 0, 0.14),
+      0 4px 12px -2px rgba(33, 26, 20, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: 38px 32px 32px;
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    transition: opacity 0.5s var(--ease-decel), transform 0.65s var(--ease-decel);
   }
 
-  h1{
-    font-size:24px;
-    font-weight:400;
-    text-align:center;
-    margin:0 0 4px;
-    letter-spacing:0;
+  .login-card.mounted {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
-  .subtitle{
-    font-size:14px;
-    color:var(--md-on-surface-variant);
-    text-align:center;
-    margin:0 0 28px;
+  .stagger {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.42s var(--ease-decel), transform 0.52s var(--ease-decel);
   }
 
-  /* Material 3 filled text field */
-  .field{
-    position:relative;
-    margin-bottom:20px;
+  .login-card.mounted .stagger {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .login-card.mounted .stagger:nth-child(1) { transition-delay: 0.05s; }
+  .login-card.mounted .stagger:nth-child(2) { transition-delay: 0.10s; }
+  .login-card.mounted .stagger:nth-child(3) { transition-delay: 0.15s; }
+  .login-card.mounted .stagger:nth-child(4) { transition-delay: 0.20s; }
+  .login-card.mounted .stagger:nth-child(5) { transition-delay: 0.25s; }
+  .login-card.mounted .stagger:nth-child(6) { transition-delay: 0.30s; }
+
+  /* M3 Expressive Morphing Emblem / Avatar */
+  .avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
   }
 
-  .field input{
-    width:100%;
-    height:56px;
-    padding:20px 16px 6px;
-    font-size:16px;
-    font-family:inherit;
-    color:var(--md-on-surface);
-    background:var(--md-surface-container-high);
-    border:none;
-    border-bottom:1px solid var(--md-on-surface-variant);
-    border-radius:var(--shape-sm) var(--shape-sm) 0 0;
-    outline:none;
-    transition:border-bottom-color .15s ease, border-bottom-width .15s ease, padding-bottom .15s ease;
+  .avatar-stage {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
   }
 
-  .field input:focus{
-    border-bottom:2px solid var(--md-primary);
-    padding-bottom:5px;
+  .avatar-morph-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 6px 14px rgba(184, 79, 9, 0.16));
   }
 
-  .field label{
-    position:absolute;
-    left:16px;
-    top:18px;
-    font-size:16px;
-    color:var(--md-on-surface-variant);
-    pointer-events:none;
-    transition:all .15s ease;
-    background:transparent;
+  .avatar-morph-bg path {
+    fill: var(--md-primary-container);
+    transition: fill 0.35s var(--ease-emphasized);
+  }
+
+  .avatar-stage:hover .avatar-morph-bg path {
+    fill: var(--md-primary-container-high);
+  }
+
+  .avatar-glyph {
+    position: relative;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    fill: var(--md-on-primary-container);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--md-on-surface-variant);
+    text-align: center;
+    margin: 0 0 28px;
+  }
+
+  /* Expressive Filled Field with Animated Floating Label & Active Track */
+  .field {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .field-box {
+    position: relative;
+    height: 58px;
+    background: var(--md-surface-container-high);
+    border-radius: var(--shape-md) var(--shape-md) var(--shape-sm) var(--shape-sm);
+    overflow: hidden;
+    transition:
+      background-color 0.25s var(--ease-emphasized),
+      border-radius 0.4s var(--ease-emphasized);
+  }
+
+  .field-box:hover {
+    background: var(--md-surface-container-highest);
+  }
+
+  .field-box:focus-within {
+    background: var(--md-surface-container-highest);
+    border-radius: var(--shape-md) var(--shape-md) 2px 2px;
+  }
+
+  .field input {
+    width: 100%;
+    height: 100%;
+    padding: 22px 46px 6px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--md-on-surface);
+    background: transparent;
+    border: none;
+    outline: none;
+  }
+
+  .field label {
+    position: absolute;
+    left: 16px;
+    top: 19px;
+    font-size: 16px;
+    color: var(--md-on-surface-variant);
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+      transform 0.28s var(--ease-emphasized),
+      color 0.22s var(--ease-emphasized);
   }
 
   .field input:focus + label,
-  .field input:not(:placeholder-shown) + label{
-    top:8px;
-    font-size:12px;
-    color:var(--md-primary);
+  .field input:not(:placeholder-shown) + label {
+    transform: translateY(-10px) scale(0.75);
+    color: var(--md-primary);
+    font-weight: 500;
   }
 
-  .field input::placeholder{ color:transparent; }
+  .field input::placeholder { color: transparent; }
 
-  .field .icon{
-    position:absolute;
-    right:14px;
-    top:16px;
-    width:22px;
-    height:22px;
-    fill:var(--md-on-surface-variant);
+  /* Active Bottom Indicator with Elastic Scale */
+  .active-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    background: var(--md-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.36s var(--ease-emphasized);
+    pointer-events: none;
   }
 
-  .row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:28px;
+  .field-box:focus-within .active-line {
+    transform: scaleX(1);
   }
 
-  /* Material 3 checkbox */
-  .checkbox-wrap{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    cursor:pointer;
-    user-select:none;
+  .field.error .field-box {
+    background: var(--md-error-container);
   }
 
-  .checkbox-wrap input[type="checkbox"]{
-    appearance:none;
-    -webkit-appearance:none;
-    width:18px;
-    height:18px;
-    border:2px solid var(--md-outline);
-    border-radius:2px;
-    cursor:pointer;
-    position:relative;
-    transition:background .15s ease, border-color .15s ease;
+  .field.error label,
+  .field.error input:focus + label,
+  .field.error input:not(:placeholder-shown) + label {
+    color: var(--md-error);
   }
 
-  .checkbox-wrap input[type="checkbox"]:checked{
-    background:var(--md-primary);
-    border-color:var(--md-primary);
+  .field.error .active-line {
+    background: var(--md-error);
+    transform: scaleX(1);
   }
 
-  .checkbox-wrap input[type="checkbox"]:checked::after{
-    content:"";
-    position:absolute;
-    left:4px;
-    top:0px;
-    width:5px;
-    height:10px;
-    border:solid white;
-    border-width:0 2px 2px 0;
-    transform:rotate(45deg);
+  .field-msg {
+    font-size: 12px;
+    color: var(--md-error);
+    margin: 5px 12px 0;
+    min-height: 16px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s var(--ease-emphasized), transform 0.25s var(--ease-emphasized);
   }
 
-  .checkbox-wrap span{
-    font-size:14px;
-    color:var(--md-on-surface);
+  .field.error .field-msg {
+    opacity: 1;
+    transform: translateY(0);
   }
 
-  .forgot-link{
-    font-size:14px;
-    color:var(--md-primary);
-    text-decoration:none;
-    font-weight:500;
+  /* Expressive Password Visibility Icon Button */
+  .icon-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: var(--shape-full);
+    background: transparent;
+    color: var(--md-on-surface-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background-color 0.22s var(--ease-emphasized),
+      color 0.22s var(--ease-emphasized),
+      border-radius 0.35s var(--ease-emphasized),
+      transform 0.2s var(--ease-emphasized);
   }
 
-  .forgot-link:hover{ text-decoration:underline; }
-
-  .actions{
-    display:flex;
-    gap:12px;
-    justify-content:center;
-    align-items:center;
+  .icon-btn:hover {
+    background: rgba(184, 79, 9, 0.10);
+    color: var(--md-primary);
+    border-radius: 14px;
   }
 
-  /* Material 3 buttons */
-  .btn{
-    font-family:inherit;
-    font-size:14px;
-    font-weight:500;
-    letter-spacing:0.1px;
-    border-radius:var(--shape-full);
-    padding:10px 24px;
-    height:40px;
-    border:none;
-    cursor:pointer;
-    transition:box-shadow .15s ease, background .15s ease;
+  .icon-btn:active {
+    transform: translateY(-50%) scale(0.88);
+    border-radius: 10px;
   }
 
-  .btn-text{
-    background:transparent;
-    color:var(--md-primary);
-    padding:10px 12px;
+  .icon-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
   }
 
-  .btn-text:hover{
-    background:rgba(103,80,164,0.08);
+  .icon-btn svg path {
+    transition: d 0.3s var(--ease-emphasized), transform 0.35s var(--ease-emphasized);
   }
 
-  .btn-filled{
-    background:var(--md-primary);
-    color:var(--md-on-primary);
-    box-shadow:var(--md-elevation-1);
+  /* Row: Checkbox & Forgot Link */
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 26px;
   }
 
-  .btn-filled:hover{
-    box-shadow:var(--md-elevation-3);
-    filter:brightness(1.04);
+  .checkbox-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
   }
 
-  .btn-filled:active{
-    filter:brightness(0.96);
+  .check-box {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--md-outline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 0.25s var(--ease-emphasized),
+      border-color 0.25s var(--ease-emphasized),
+      border-radius 0.35s var(--ease-emphasized);
   }
 
-  .btn:focus-visible{
-    outline:2px solid var(--md-primary);
-    outline-offset:2px;
+  .checkbox-wrap:hover .check-box {
+    border-color: var(--md-primary);
+    box-shadow: 0 0 0 8px rgba(184, 79, 9, 0.08);
   }
 
-  @media (prefers-reduced-motion: reduce){
-    *{ transition:none !important; }
+  .checkbox-wrap input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
   }
+
+  .checkbox-wrap input:checked + .check-box {
+    background: var(--md-primary);
+    border-color: var(--md-primary);
+    border-radius: 50%;
+  }
+
+  .check-box svg {
+    width: 14px;
+    height: 14px;
+    stroke: #FFFFFF;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 0.32s var(--ease-decel);
+  }
+
+  .checkbox-wrap input:checked + .check-box svg {
+    stroke-dashoffset: 0;
+  }
+
+  .checkbox-wrap .label-text {
+    font-size: 14px;
+    color: var(--md-on-surface);
+  }
+
+  .forgot-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--md-primary);
+    text-decoration: none;
+    padding: 6px 8px;
+    border-radius: 10px;
+    transition: background-color 0.2s var(--ease-emphasized);
+  }
+
+  .forgot-link:hover {
+    background: rgba(184, 79, 9, 0.08);
+  }
+
+  /* Centered Action Buttons */
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn {
+    position: relative;
+    overflow: hidden;
+    height: 44px;
+    padding: 0 24px;
+    border: none;
+    border-radius: var(--shape-full);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    will-change: transform, border-radius;
+    transition:
+      background-color 0.24s var(--ease-emphasized),
+      box-shadow 0.24s var(--ease-emphasized),
+      color 0.24s var(--ease-emphasized);
+  }
+
+  .btn-text {
+    background: transparent;
+    color: var(--md-primary);
+    padding: 0 18px;
+  }
+
+  .btn-text:hover {
+    background: rgba(184, 79, 9, 0.09);
+  }
+
+  .btn-filled {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    min-width: 122px;
+    box-shadow: 0 2px 6px rgba(184, 79, 9, 0.28);
+  }
+
+  .btn-filled:hover {
+    background: var(--md-primary-hover);
+    box-shadow: 0 6px 14px rgba(184, 79, 9, 0.34);
+  }
+
+  .btn-filled.success {
+    background: var(--md-success);
+    box-shadow: 0 6px 14px rgba(30, 111, 67, 0.3);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 3px;
+  }
+
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.35s var(--ease-decel);
+  }
+
+  .btn-filled:hover svg.arrow {
+    transform: translateX(3px);
+  }
+
+  /* Ripple */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0);
+    pointer-events: none;
+    animation: rippleOut 0.55s var(--ease-decel) forwards;
+  }
+
+  .btn-text .ripple {
+    background: rgba(184, 79, 9, 0.18);
+  }
+
+  @keyframes rippleOut {
+    to {
+      transform: scale(3.4);
+      opacity: 0;
+    }
+  }
+
+  /* Subtle Status Toast inside Card */
+  .status-banner {
+    margin-top: 18px;
+    padding: 10px 14px;
+    border-radius: var(--shape-md);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    background: var(--md-success-container);
+    color: var(--md-success);
+    display: none;
+  }
+
+  .status-banner.visible {
+    display: block;
+    animation: bannerIn 0.35s var(--ease-decel);
+  }
+
+  @keyframes bannerIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .login-card, .stagger {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+/* -------------------------------------------------------------------------
+   M3 Expressive refinement layer — responsive, tactile and accessible
+   ------------------------------------------------------------------------- */
+:root {
+  --ease-spring: cubic-bezier(.2, .85, .25, 1.18);
+  --md-shadow-ambient: 0 28px 70px -30px rgba(86, 43, 5, .22);
+}
+
+body {
+  isolation: isolate;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 65% 50% at 8% 12%, rgba(255, 190, 105, .22), transparent 72%),
+    radial-gradient(ellipse 55% 55% at 94% 88%, rgba(184, 79, 9, .10), transparent 70%),
+    linear-gradient(145deg, #fffaf4 0%, #f8eee2 52%, #fff8f0 100%);
+}
+
+.ambient-shape {
+  opacity: .78;
+  mix-blend-mode: multiply;
+  will-change: transform, border-radius;
+}
+
+.login-card {
+  max-width: 416px;
+  padding: 40px 34px 30px;
+  border: 1px solid rgba(184, 79, 9, .10);
+  box-shadow: var(--md-shadow-ambient),
+              0 5px 18px rgba(58, 28, 0, .055),
+              inset 0 1px 0 rgba(255, 255, 255, .92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.avatar-stage {
+  transition: filter .35s var(--ease-emphasized);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.avatar-stage:hover {
+  filter: saturate(1.12);
+}
+
+.avatar-stage:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 7px;
+  border-radius: 28px;
+}
+
+.field-box {
+  border-radius: 16px 16px 7px 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42);
+}
+
+.field-box:focus-within {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55),
+              0 0 0 3px rgba(184, 79, 9, .09);
+}
+
+.field input {
+  caret-color: var(--md-primary);
+}
+
+.field input:focus-visible {
+  outline: none;
+}
+
+.field.error .field-box {
+  box-shadow: 0 0 0 2px rgba(179, 38, 30, .13);
+}
+
+.field-msg {
+  line-height: 1.35;
+}
+
+.forgot-link:focus-visible,
+.icon-btn:focus-visible,
+.checkbox-wrap:focus-within .check-box,
+.btn:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+.btn {
+  min-height: 48px;
+  transition:
+    background-color .24s var(--ease-emphasized),
+    box-shadow .24s var(--ease-emphasized),
+    color .24s var(--ease-emphasized),
+    filter .24s var(--ease-emphasized);
+}
+
+.btn-filled {
+  min-width: 132px;
+  background-image: linear-gradient(135deg, #c45a10, #a94406);
+  box-shadow: 0 4px 10px rgba(184, 79, 9, .22),
+              inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+.btn-filled:hover {
+  filter: brightness(1.06) saturate(1.06);
+}
+
+.btn-filled.success {
+  background-image: none;
+}
+
+.status-banner {
+  line-height: 1.45;
+  border: 1px solid rgba(30, 111, 67, .12);
+}
+
+@media (max-width: 480px) {
+  body {
+    align-items: center;
+    padding: 18px 14px;
+  }
+
+  .login-card {
+    max-width: 440px;
+    padding: 32px 22px 24px;
+    border-radius: 28px;
+  }
+
+  .avatar-wrap {
+    margin-bottom: 17px;
+  }
+
+  .avatar-stage {
+    width: 80px;
+    height: 80px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .subtitle {
+    margin-bottom: 24px;
+  }
+
+  .row {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .checkbox-wrap .label-text,
+  .forgot-link {
+    font-size: 13px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .btn {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 350px) {
+  .login-card {
+    padding-inline: 17px;
+  }
+
+  .row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions .btn {
+    flex: 1;
+  }
+}
+
+@media (hover: none) {
+  .btn-filled:hover,
+  .icon-btn:hover,
+  .avatar-stage:hover {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-shape {
+    display: none;
+  }
+}
+
+
+
+/* -------------------------------------------------------------------------
+   Expressive motion system v2
+   Buttons themselves do not scale/translate on hover. Only their visual
+   layers animate, so the pointer hit-area remains stationary and stable.
+   ------------------------------------------------------------------------- */
+:root {
+  --motion-standard: cubic-bezier(.2, 0, 0, 1);
+  --motion-emphasized: cubic-bezier(.2, 0, 0, 1);
+  --motion-spring-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: none !important;
+  transition:
+    background-color 360ms var(--motion-standard),
+    color 360ms var(--motion-standard),
+    box-shadow 420ms var(--motion-spring-out),
+    border-color 360ms var(--motion-standard),
+    filter 360ms var(--motion-standard);
+  box-shadow: 0 2px 5px rgba(67, 34, 8, .08);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.btn::before {
+  opacity: 0;
+  background:
+    linear-gradient(112deg,
+      transparent 12%,
+      rgba(255,255,255,.08) 34%,
+      rgba(255,255,255,.30) 50%,
+      rgba(255,255,255,.08) 66%,
+      transparent 88%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  transition:
+    opacity 320ms ease,
+    background-position 760ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.btn::after {
+  opacity: 0;
+  background: rgba(255,255,255,.12);
+  transition: opacity 160ms ease;
+}
+
+.btn:hover {
+  box-shadow:
+    0 7px 18px rgba(104, 48, 5, .16),
+    0 2px 5px rgba(67, 34, 8, .08);
+}
+
+.btn:hover::before {
+  opacity: 1;
+  background-position: 0 0;
+}
+
+.btn:active {
+  filter: brightness(.96) saturate(1.04);
+  box-shadow:
+    0 1px 3px rgba(67, 34, 8, .12),
+    inset 0 1px 2px rgba(70, 35, 8, .08);
+  transition-duration: 100ms;
+}
+
+.btn:active::after {
+  opacity: 1;
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(184, 79, 9, .32);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(184, 79, 9, .09);
+}
+
+.btn-filled {
+  box-shadow:
+    0 3px 8px rgba(120, 54, 4, .15),
+    inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.btn-filled:hover {
+  box-shadow:
+    0 10px 24px rgba(120, 54, 4, .22),
+    0 3px 8px rgba(120, 54, 4, .12),
+    inset 0 1px 0 rgba(255,255,255,.20);
+}
+
+.btn-text {
+  box-shadow: none;
+}
+
+.btn-text:hover {
+  box-shadow: 0 5px 14px rgba(95, 49, 12, .08);
+}
+
+.btn-text::before {
+  background: linear-gradient(110deg, transparent, rgba(184,79,9,.08), transparent);
+}
+
+.btn-text::after {
+  background: rgba(184,79,9,.08);
+}
+
+/* Ripple is clipped inside the stationary button surface. */
+.btn .ripple {
+  z-index: 0;
+  mix-blend-mode: screen;
+  animation: rippleOut 680ms cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.btn > span:not(.ripple),
+.btn > svg,
+.btn .btn-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* A tiny icon response gives the primary action a tactile finish. */
+.btn-filled svg.arrow {
+  transition: transform 520ms var(--motion-spring-out);
+}
+.btn-filled:hover svg.arrow {
+  transform: translateX(4px);
+}
+.btn-filled:active svg.arrow {
+  transform: translateX(1px) scale(.94);
+}
+
+/* Coordinated focus response for fields and the password control. */
+.field-box {
+  transition:
+    background-color 360ms var(--motion-standard),
+    border-radius 460ms var(--motion-spring-out),
+    box-shadow 420ms var(--motion-spring-out);
+}
+.field-box:focus-within {
+  box-shadow: 0 5px 16px rgba(184,79,9,.08);
+}
+.icon-btn {
+  transition:
+    background-color 320ms var(--motion-standard),
+    color 320ms var(--motion-standard),
+    box-shadow 420ms var(--motion-spring-out);
+}
+.icon-btn:active {
+  box-shadow: inset 0 1px 3px rgba(60,30,5,.16);
+}
+
+/* Keep motion subtle and non-jumpy on touch devices. */
+@media (hover: none) {
+  .btn:hover,
+  .btn-filled:hover,
+  .btn-text:hover {
+    box-shadow: inherit;
+  }
+  .btn:hover::before {
+    opacity: 0;
+  }
+  .btn:active {
+    filter: brightness(.96);
+  }
+}
+
+/* Accessibility: respect the system motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::before,
+  .btn::after,
+  .btn-filled svg.arrow,
+  .field-box,
+  .icon-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+  .btn:hover,
+  .btn:active {
+    filter: none;
+  }
+}
+
 </style>
 </head>
 <body>
 
-<form class="login-card" autocomplete="off">
-  <div class="avatar-wrap">
-    <div class="avatar">
-      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.5c-3.3 0-9.8 1.6-9.8 4.9v2.4h19.6v-2.4c0-3.3-6.5-4.9-9.8-4.9z"/></svg>
+<div class="ambient-shape one" aria-hidden="true"></div>
+<div class="ambient-shape two" aria-hidden="true"></div>
+
+<form class="login-card" id="loginCard" novalidate autocomplete="on" aria-labelledby="loginTitle">
+  <div class="avatar-wrap stagger">
+    <div class="avatar-stage" id="avatarStage" title="Click or hover — M3 Expressive shape spring">
+      <!-- M3 Expressive organic flower/scallop silhouette morphing to squircle & circle -->
+      <svg class="avatar-morph-bg" viewBox="0 0 100 100" aria-hidden="true">
+        <path id="morphPath" d="M50 4 C58 4 64 11 71 13 C79 15 86 13 90 20 C94 27 91 35 93 43 C95 51 100 57 96 65 C92 73 84 76 79 83 C74 90 72 97 64 97 C56 97 52 92 44 92 C36 92 31 97 24 94 C17 91 16 83 11 77 C6 71 1 67 3 59 C5 51 10 46 10 38 C10 30 6 23 11 17 C16 11 24 13 31 10 C38 7 42 4 50 4 Z" />
+      </svg>
+      <svg class="avatar-glyph" id="avatarGlyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.5c-3.3 0-9.8 1.6-9.8 4.9v2.4h19.6v-2.4c0-3.3-6.5-4.9-9.8-4.9z"/>
+      </svg>
     </div>
   </div>
 
-  <h1>Welcome back</h1>
-  <p class="subtitle">Sign in to continue</p>
+  <h1 class="stagger" id="loginTitle">Welcome back</h1>
+  <p class="subtitle stagger">Sign in to continue</p>
 
-  <div class="field">
-    <input type="text" id="username" name="username" placeholder=" " required>
-    <label for="username">Username</label>
+  <div class="field stagger" id="usernameField">
+    <div class="field-box">
+      <input type="text" id="username" name="username" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="usernameError" required>
+      <label for="username">Username</label>
+      <span class="active-line"></span>
+    </div>
+    <div class="field-msg" id="usernameError">Enter your username</div>
   </div>
 
-  <div class="field">
-    <input type="password" id="password" name="password" placeholder=" " required>
-    <label for="password">Password</label>
-    <svg class="icon" viewBox="0 0 24 24"><path d="M12 17a2 2 0 002-2 2 2 0 00-2-2 2 2 0 00-2 2 2 2 0 002 2zm6-9a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V10a2 2 0 012-2h1V6a5 5 0 0110 0v2h1zm-6-4a3 3 0 00-3 3v2h6V6a3 3 0 00-3-3z"/></svg>
+  <div class="field stagger" id="passwordField">
+    <div class="field-box">
+      <input type="password" id="password" name="password" placeholder=" " autocomplete="current-password" aria-describedby="passwordError" required>
+      <label for="password">Password</label>
+      <button type="button" class="icon-btn" id="togglePwd" aria-label="Show password">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <!-- Eye / Visibility state path -->
+          <path id="eyePath" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+        </svg>
+      </button>
+      <span class="active-line"></span>
+    </div>
+    <div class="field-msg" id="passwordError">Enter your password</div>
   </div>
 
-  <div class="row">
+  <div class="row stagger">
     <label class="checkbox-wrap">
       <input type="checkbox" id="remember" name="remember">
-      <span>Remember me</span>
+      <span class="check-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 6"/></svg>
+      </span>
+      <span class="label-text">Remember me</span>
     </label>
-    <a href="#" class="forgot-link">Forgot password?</a>
+    <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
   </div>
 
-  <div class="actions">
+  <div class="actions stagger">
     <button type="button" class="btn btn-text" id="cancelBtn">Cancel</button>
-    <button type="submit" class="btn btn-filled" id="loginBtn">Login</button>
+    <button type="submit" class="btn btn-filled" id="loginBtn">
+      <span id="loginLabel">Login</span>
+      <svg class="arrow" id="loginArrow" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+      </svg>
+    </button>
   </div>
+
+  <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
 </form>
 
 <script>
-  document.getElementById('cancelBtn').addEventListener('click', function(){
-    document.querySelector('.login-card').reset();
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* -------------------------------------------------------------------------
+     1. Harmonic Spring Solver (Real damped spring physics in requestAnimationFrame)
+     ------------------------------------------------------------------------- */
+  function createSpring({ stiffness = 260, damping = 18, mass = 1, onUpdate }) {
+    let value = 0;
+    let target = 0;
+    let velocity = 0;
+    let rafId = null;
+    let lastTime = null;
+
+    function step(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.032);
+      lastTime = now;
+
+      const force = -stiffness * (value - target);
+      const dampForce = -damping * velocity;
+      const accel = (force + dampForce) / mass;
+
+      velocity += accel * dt;
+      value += velocity * dt;
+
+      onUpdate(value, velocity);
+
+      if (Math.abs(target - value) > 0.001 || Math.abs(velocity) > 0.001) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        value = target;
+        velocity = 0;
+        onUpdate(value, 0);
+        rafId = null;
+        lastTime = null;
+      }
+    }
+
+    return {
+      setTarget(nextTarget, immediate = false) {
+        target = nextTarget;
+        if (immediate || prefersReduced) {
+          value = target;
+          velocity = 0;
+          onUpdate(value, 0);
+          return;
+        }
+        if (!rafId) {
+          lastTime = null;
+          rafId = requestAnimationFrame(step);
+        }
+      },
+      impulse(v) {
+        velocity += v;
+        if (!rafId && !prefersReduced) {
+          lastTime = null;
+          rafId = requestAnimationFrame(step);
+        }
+      }
+    };
+  }
+
+  /* -------------------------------------------------------------------------
+     2. M3 Expressive Morphing Avatar (Scalloped Flower <-> Squircle <-> Circle)
+     ------------------------------------------------------------------------- */
+  const avatarStage = document.getElementById('avatarStage');
+  const avatarGlyph = document.getElementById('avatarGlyph');
+  const morphPath = document.getElementById('morphPath');
+
+  // Helper to generate a smooth closed SVG path with N lobes & modulation depth
+  function buildOrganicShape(lobes, amp, rotationDeg = 0) {
+    const cx = 50, cy = 50, baseR = 44;
+    const steps = 64;
+    const rotRad = (rotationDeg * Math.PI) / 180;
+    const pts = [];
+
+    for (let i = 0; i < steps; i++) {
+      const theta = (i / steps) * Math.PI * 2;
+      const r = baseR + Math.sin(theta * lobes) * amp;
+      const x = cx + Math.cos(theta + rotRad) * r;
+      const y = cy + Math.sin(theta + rotRad) * r;
+      pts.push([x, y]);
+    }
+
+    // Catmull-Rom to cubic Bezier for organic fluidity
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const p0 = pts[(i - 1 + pts.length) % pts.length];
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % pts.length];
+      const p3 = pts[(i + 2) % pts.length];
+
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+
+      if (i === 0) d += `M ${p1[0].toFixed(2)} ${p1[1].toFixed(2)} `;
+      d += `C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)} `;
+    }
+    return d + 'Z';
+  }
+
+  // Morph parameter t: 0 = 8-lobe M3 flower, 0.5 = soft squircle (4-lobe), 1 = crisp circle (0 amp)
+  const avatarSpring = createSpring({
+    stiffness: 220,
+    damping: 15,
+    onUpdate(t) {
+      const clamped = Math.max(-0.15, Math.min(1.15, t));
+      const amp = Math.max(0, 5.5 * (1 - Math.min(1, Math.max(0, clamped))));
+      const lobes = clamped < 0.5 ? 8 : 4;
+      const angle = clamped * 45;
+      morphPath.setAttribute('d', buildOrganicShape(lobes, amp, angle));
+
+      const glyphScale = 1 + 0.1 * Math.sin(Math.min(1, Math.max(0, clamped)) * Math.PI);
+      avatarGlyph.style.transform = `scale(${glyphScale.toFixed(3)}) rotate(${(clamped * -12).toFixed(1)}deg)`;
+    }
   });
 
-  document.querySelector('.login-card').addEventListener('submit', function(e){
+  // Initialize to 8-lobe expressive flower
+  avatarSpring.setTarget(0, true);
+
+  let morphCycle = 0;
+  avatarStage.addEventListener('pointerenter', () => avatarSpring.setTarget(0.85));
+  avatarStage.addEventListener('pointerleave', () => avatarSpring.setTarget(morphCycle % 2 === 0 ? 0 : 0.5));
+  avatarStage.addEventListener('click', () => {
+    morphCycle++;
+    avatarSpring.setTarget(morphCycle % 2 === 0 ? 0 : 1);
+    avatarSpring.impulse(morphCycle % 2 === 0 ? -4.5 : 4.5);
+  });
+
+  /* -------------------------------------------------------------------------
+     3. Expressive button feedback
+     CSS animates independent visual layers only; JS creates the ripple.
+     This avoids pointer-boundary jitter caused by moving/scaling the button.
+     ------------------------------------------------------------------------- */
+  function attachExpressiveButton(btn) {
+    btn.addEventListener('pointerdown', (e) => {
+      if (prefersReduced || e.pointerType === 'touch') return;
+
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.65;
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    });
+  }
+
+  const cancelBtn = document.getElementById('cancelBtn');
+  const loginBtn = document.getElementById('loginBtn');
+  attachExpressiveButton(cancelBtn);
+  attachExpressiveButton(loginBtn);
+
+  /* -------------------------------------------------------------------------
+     4. Password Visibility Path Morph (Visibility <-> Visibility Off)
+     ------------------------------------------------------------------------- */
+  const togglePwd = document.getElementById('togglePwd');
+  const pwdInput = document.getElementById('password');
+  const eyePath = document.getElementById('eyePath');
+
+  const EYE_OPEN = 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z';
+  const EYE_OFF = 'M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z';
+
+  togglePwd.addEventListener('click', () => {
+    const showing = pwdInput.type === 'text';
+    pwdInput.type = showing ? 'password' : 'text';
+    togglePwd.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    eyePath.setAttribute('d', showing ? EYE_OPEN : EYE_OFF);
+    avatarSpring.impulse(showing ? -3 : 3);
+  });
+
+  /* -------------------------------------------------------------------------
+     5. Form Validation, Reset & Expressive Submit State
+     ------------------------------------------------------------------------- */
+  const card = document.getElementById('loginCard');
+  const usernameInput = document.getElementById('username');
+  const usernameField = document.getElementById('usernameField');
+  const passwordField = document.getElementById('passwordField');
+  const statusBanner = document.getElementById('statusBanner');
+  const loginLabel = document.getElementById('loginLabel');
+  const loginArrow = document.getElementById('loginArrow');
+
+  function clearErrors() {
+    usernameField.classList.remove('error');
+    passwordField.classList.remove('error');
+    usernameInput.removeAttribute('aria-invalid');
+    pwdInput.removeAttribute('aria-invalid');
+  }
+
+  usernameInput.addEventListener('input', () => { usernameField.classList.remove('error'); usernameInput.removeAttribute('aria-invalid'); });
+  pwdInput.addEventListener('input', () => { passwordField.classList.remove('error'); pwdInput.removeAttribute('aria-invalid'); });
+
+  cancelBtn.addEventListener('click', () => {
+    card.reset();
+    pwdInput.type = 'password';
+    eyePath.setAttribute('d', EYE_OPEN);
+    clearErrors();
+    statusBanner.classList.remove('visible');
+    loginBtn.classList.remove('success');
+    loginLabel.textContent = 'Login';
+    avatarSpring.setTarget(0);
+    avatarSpring.impulse(-4);
+  });
+
+  card.addEventListener('submit', (e) => {
     e.preventDefault();
-    // Hook up real authentication logic here.
-    console.log('Login submitted');
+    clearErrors();
+    statusBanner.classList.remove('visible');
+
+    let valid = true;
+    if (!usernameInput.value.trim()) {
+      usernameField.classList.add('error');
+      usernameInput.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+    if (!pwdInput.value.trim()) {
+      passwordField.classList.add('error');
+      pwdInput.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+
+    if (!valid) {
+      avatarSpring.impulse(7);
+      return;
+    }
+
+    // Morph to success state
+    loginBtn.classList.add('success');
+    loginLabel.textContent = 'Signed in';
+    loginArrow.innerHTML = '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>';
+    avatarSpring.setTarget(1);
+    avatarSpring.impulse(5);
+
+    statusBanner.textContent = `Welcome back, ${usernameInput.value.trim()}.`;
+    statusBanner.classList.add('visible');
+
+    setTimeout(() => {
+      loginBtn.classList.remove('success');
+      loginLabel.textContent = 'Login';
+      loginArrow.innerHTML = '<path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>';
+      avatarSpring.setTarget(0);
+    }, 2200);
+  });
+
+  document.getElementById('forgotLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    statusBanner.textContent = 'Password reset link flow can be wired here.';
+    statusBanner.classList.add('visible');
+  });
+
+  // Trigger mount entrance on next frame
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      card.classList.add('mounted');
+    });
   });
 </script>
 
